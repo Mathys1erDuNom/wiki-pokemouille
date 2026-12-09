@@ -387,7 +387,7 @@
     {
         "name": "Roucool",
         "type": [
-            "normal", "vol"
+            "normal","vol"
         ],
         "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/16.png",
         "attacks": [
@@ -438,7 +438,7 @@
     {
         "name": "Roucarnage",
         "type": [
-            "normal", "vol"
+            "normal","vol"
         ],
         "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/18.png",
         "attacks": [
@@ -1876,7 +1876,7 @@
         "current_xp": 0,
         "xp_evo": 515,
         "evo": {
-            "name": "pas evo",
+            "name": "pas evo", 
             "file": "pas evo"
         }
     },
@@ -2852,7 +2852,7 @@
         "current_xp": 0,
         "xp_evo": 345,
         "evo": {
-            "name": "Rhinoféros",
+            "name": "Rhinoferos",
             "file": "pokemon_gen1_normal.json"
         }
     },

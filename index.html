@@ -274,11 +274,14 @@
           </div>
         </div>
         <div class="event-card">
-          <div class="event-card-head red">Raid · 1 semaine <span class="cmd">désactivé</span></div>
+          <div class="event-card-head red">Raid · 1 semaine</div>
           <div class="event-card-body">
             Un raid est lancé chaque jour à <b>20 h</b>, un seul par jour. Le boss est tiré au hasard parmi ceux
             qui sont valides.<br><br>
             <b>Récompense shiny :</b> chaque joueur qui gagne a 1 chance sur 16 d'obtenir un Pokémon shiny.
+            <button class="gen-card" style="margin-top:10px" onclick="toggleJson('json/mega.json', 'Raid — mega.json')">
+              <div class="gen-card-name">Afficher mega.json</div>
+            </button>
           </div>
         </div>
         <div class="event-card">
@@ -301,8 +304,22 @@
             Les spawns peuvent être des formes régionales <b>Alola</b> ou <b>Galar</b>. À chaque spawn, il y a
             <b>40 %</b> de chances d'obtenir une forme régionale ; la région est ensuite tirée 50/50.<br><br>
             <b>Taux shiny :</b> inchangé 1/64.
+            <button class="gen-card" style="margin-top:10px" onclick="toggleJson('json/alola.json', 'Formes régionales — alola.json')">
+              <div class="gen-card-name">Afficher alola.json</div>
+            </button>
+            <button class="gen-card" style="margin-top:10px" onclick="toggleJson('json/galar.json', 'Formes régionales — galar.json')">
+              <div class="gen-card-name">Afficher galar.json</div>
+            </button>
           </div>
         </div>
+      </div>
+
+      <div class="gen-panel" id="json-panel" style="display:none;">
+        <div class="gen-panel-header">
+          <span id="json-panel-title"></span>
+          <button class="gen-panel-close" onclick="closeJson()">✕</button>
+        </div>
+        <div class="gen-panel-content" id="json-panel-content"></div>
       </div>
 
       <h4>Climat : types de Pokémon</h4>
@@ -728,7 +745,6 @@
           <tr><td><span class="cmd">!casino</span></td><td>Accéder au Casino des Dupont</td><td>Joueur</td></tr>
           <tr><td><span class="cmd">!chenil nom_pokemon</span></td><td>Déposer un de ses pokémon au chenil</td><td>Joueur</td></tr>
           <tr><td><span class="cmd">!retirer_chenil</span></td><td>Retirer son pokémon du chenil</td><td>Joueur</td></tr>
-          <tr><td><span class="cmd">!receleur</span></td><td>Appeler le receleur</td><td>Joueur</td></tr>
           <tr><td><span class="cmd">!restorerocket</span></td><td>Récupérer ses Pokémon volés par la Team Rocket (après avoir battu tous ses membres)</td><td>Joueur</td></tr>
           <tr><td><span class="cmd">!starter</span></td><td>Choisis ton Pokémon de départ parmi 3 au hasard (uniquement si tu n'en as aucun)</td><td>Joueur</td></tr>
         </tbody>

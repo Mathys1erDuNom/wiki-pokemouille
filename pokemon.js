@@ -101,6 +101,27 @@ const genMeta = {
   }
 
 
+  // Panneau partagé pour les fichiers du planner (Raid, Formes régionales)
+  async function toggleJson(file, label) {
+    const panel   = document.getElementById("json-panel");
+    const content = document.getElementById("json-panel-content");
+    document.getElementById("json-panel-title").textContent = label;
+    content.innerHTML = '<div class="gen-loading">Chargement...</div>';
+    panel.style.display = "block";
+    panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    try {
+      const res = await fetch(file);
+      if (!res.ok) throw new Error("Fichier introuvable");
+      renderPokemonList(await res.json(), content);
+    } catch (e) {
+      content.innerHTML = `<div class="gen-error">Impossible de charger le fichier JSON.<br><small>${e.message}</small></div>`;
+    }
+  }
+
+  function closeJson() {
+    document.getElementById("json-panel").style.display = "none";
+  }
+
   let atkOpen = false;
 
   async function toggleAttaque() {
