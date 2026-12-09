@@ -1,0 +1,212 @@
+{
+  "nodes": [
+    {
+      "id": "pokemon",
+      "label": "pokemon.js",
+      "file_type": "code",
+      "source_file": "pokemon.js",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "pokemon_genmeta",
+      "label": "genMeta",
+      "file_type": "code",
+      "source_file": "pokemon.js",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "pokemon_togglegen",
+      "label": "toggleGen()",
+      "file_type": "code",
+      "source_file": "pokemon.js",
+      "source_location": "L13",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "pokemon_closegen",
+      "label": "closeGen()",
+      "file_type": "code",
+      "source_file": "pokemon.js",
+      "source_location": "L44",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "pokemon_renderpokemonlist",
+      "label": "renderPokemonList()",
+      "file_type": "code",
+      "source_file": "pokemon.js",
+      "source_location": "L50",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "pokemon_toggleattaque",
+      "label": "toggleAttaque()",
+      "file_type": "code",
+      "source_file": "pokemon.js",
+      "source_location": "L106",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "pokemon_closeattaque",
+      "label": "closeAttaque()",
+      "file_type": "code",
+      "source_file": "pokemon.js",
+      "source_location": "L132",
+      "_callable": true,
+      "_origin": "ast"
+    },
+    {
+      "id": "pokemon_renderattaquelist",
+      "label": "renderAttaqueList()",
+      "file_type": "code",
+      "source_file": "pokemon.js",
+      "source_location": "L138",
+      "_callable": true,
+      "_origin": "ast"
+    }
+  ],
+  "edges": [
+    {
+      "source": "pokemon",
+      "target": "pokemon_genmeta",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "pokemon.js",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "pokemon",
+      "target": "pokemon_togglegen",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "pokemon.js",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "pokemon",
+      "target": "pokemon_closegen",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "pokemon.js",
+      "source_location": "L44",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "pokemon",
+      "target": "pokemon_renderpokemonlist",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "pokemon.js",
+      "source_location": "L50",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "pokemon",
+      "target": "pokemon_toggleattaque",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "pokemon.js",
+      "source_location": "L106",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "pokemon",
+      "target": "pokemon_closeattaque",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "pokemon.js",
+      "source_location": "L132",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "pokemon",
+      "target": "pokemon_renderattaquelist",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "pokemon.js",
+      "source_location": "L138",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "pokemon_togglegen",
+      "target": "pokemon_closegen",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "pokemon.js",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "pokemon_togglegen",
+      "target": "pokemon_renderpokemonlist",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "pokemon.js",
+      "source_location": "L38",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "pokemon_toggleattaque",
+      "target": "pokemon_closeattaque",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "pokemon.js",
+      "source_location": "L112",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "pokemon_toggleattaque",
+      "target": "pokemon_renderattaquelist",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "pokemon.js",
+      "source_location": "L126",
+      "weight": 1.0,
+      "_origin": "ast"
+    }
+  ],
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "failed_sources": [],
+  "skipped_sources": [
+    "/Users/mathysbodennec/Developer/Bot Discord/WIKI/wiki-pokemouille/json/attack_data.json",
+    "/Users/mathysbodennec/Developer/Bot Discord/WIKI/wiki-pokemouille/json/oeufs.json",
+    "/Users/mathysbodennec/Developer/Bot Discord/WIKI/wiki-pokemouille/json/pokemon_gen1_normal.json",
+    "/Users/mathysbodennec/Developer/Bot Discord/WIKI/wiki-pokemouille/json/pokemon_gen2_normal.json",
+    "/Users/mathysbodennec/Developer/Bot Discord/WIKI/wiki-pokemouille/json/pokemon_gen3_normal.json",
+    "/Users/mathysbodennec/Developer/Bot Discord/WIKI/wiki-pokemouille/json/pokemon_gen4_normal.json",
+    "/Users/mathysbodennec/Developer/Bot Discord/WIKI/wiki-pokemouille/json/pokemon_gen5_normal.json"
+  ],
+  "extracted_sources": [
+    "/Users/mathysbodennec/Developer/Bot Discord/WIKI/wiki-pokemouille/json/attack_data.json",
+    "/Users/mathysbodennec/Developer/Bot Discord/WIKI/wiki-pokemouille/json/oeufs.json",
+    "/Users/mathysbodennec/Developer/Bot Discord/WIKI/wiki-pokemouille/json/pokemon_gen1_normal.json",
+    "/Users/mathysbodennec/Developer/Bot Discord/WIKI/wiki-pokemouille/json/pokemon_gen2_normal.json",
+    "/Users/mathysbodennec/Developer/Bot Discord/WIKI/wiki-pokemouille/json/pokemon_gen3_normal.json",
+    "/Users/mathysbodennec/Developer/Bot Discord/WIKI/wiki-pokemouille/json/pokemon_gen4_normal.json",
+    "/Users/mathysbodennec/Developer/Bot Discord/WIKI/wiki-pokemouille/json/pokemon_gen5_normal.json",
+    "/Users/mathysbodennec/Developer/Bot Discord/WIKI/wiki-pokemouille/pokemon.js"
+  ]
+}

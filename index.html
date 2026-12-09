@@ -42,6 +42,7 @@
       <div class="nav-section-title">Introduction</div>
       <a href="#nouveautes"><span class="nav-icon"></span> Nouveautés 5G</a>
       <a href="#fonctionnement"><span class="nav-icon"></span> Événements</a>
+      <a href="#planner"><span class="nav-icon"></span> Planner d'événements</a>
       <a href="#actu"><span class="nav-icon"></span> Actu du week-end</a>
     </div>
     <div class="nav-divider"></div>
@@ -95,7 +96,7 @@
     <p>
       <b>PokéCroco Bot</b> est un bot Discord dédié à l'univers Pokémon. Lorsqu'un membre est connecté au
       salon vocal du serveur, des <b>événements</b> se déclenchent toutes les 25 minutes : apparitions de
-      Pokémon, quiz, devinettes, rencontres avec la famille Dupont ou apparition d'un vendeur du marché noir.
+      Pokémon, quiz, devinettes ou apparition d'un vendeur du marché noir.
     </p>
 
     <div class="wiki-note">
@@ -118,8 +119,9 @@
       <h2><span class="section-num">2</span> Fonctionnement des événements</h2>
 
       <p>
-        Toutes les <b>25 minutes</b>, si au moins un membre est connecté au vocal, un événement parmi cinq
-        est déclenché aléatoirement. Chaque événement a ses propres règles de participation.
+        Toutes les <b>20 à 25 minutes</b>, si au moins un membre est connecté au vocal, un événement parmi quatre
+        est déclenché aléatoirement. Chaque événement a ses propres règles de participation. En parallèle, le
+        <a href="#planner">planner d'événements</a> fait tourner des semaines à thème.
       </p>
 
       <div class="event-grid">
@@ -146,7 +148,7 @@
           </div>
         </div>
         <div class="event-card">
-          <div class="event-card-head green"> Événement Dupont</div>
+          <div class="event-card-head green"> Événement Dupont (désactivé)</div>
           <div class="event-card-body">
             Un membre de la famille Dupont distribue des Croco Dollars. Soyez le premier à
             cliquer sur le bouton pour empocher la somme.
@@ -159,6 +161,90 @@
             <strong><br>Attention, seulement disponible le mardi de 20h à 00h<br> Il n'est possible d'acheter qu'un seul item par jour</strong>
           </div>
         </div>
+      </div>
+
+      <h3 id="planner">Le planner d'événements</h3>
+
+      <p>
+        Le planner fait tourner des <b>semaines d'événement</b> sur le serveur. Toutes les <b>2 semaines</b>, il tire
+        au sort un événement parmi quatre. Il dure une semaine (sauf Rocket, qui dure un mois). Pendant ce temps,
+        l'événement modifie le jeu : les Pokémon qui apparaissent, les raids, etc.
+      </p>
+
+      <table class="wiki-table">
+        <thead>
+          <tr><th>Règle</th><th>Détail</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Rythme</td><td>Un tirage toutes les 2 semaines</td></tr>
+          <tr><td>Premier tirage</td><td>14 jours après le démarrage du bot, jamais le jour même</td></tr>
+          <tr><td>Choix</td><td>Chacun des 4 événements a <span class="prob prob-blue">25 %</span> de chances d'être tiré</td></tr>
+          <tr><td>Rocket</td><td>Jamais au tout premier tirage, et pas avant 2 mois après sa fin. Pendant ces périodes, les 3 autres ont chacun <span class="prob prob-blue">33 %</span></td></tr>
+          <tr><td>Tirage forcé</td><td>Un membre habilité peut choisir l'événement et l'heure du tirage</td></tr>
+          <tr><td>Redémarrage</td><td>Le planner oublie le compte à rebours : un redémarrage du bot repart sur 14 jours</td></tr>
+        </tbody>
+      </table>
+
+      <h4>Les événements du planner</h4>
+
+      <div class="event-grid">
+        <div class="event-card">
+          <div class="event-card-head blue">Climat · 1 semaine</div>
+          <div class="event-card-body">
+            Le temps change régulièrement. Toutes les 2 heures, en journée, il y a <b>35 %</b> de chances qu'un
+            événement climatique commence.<br><br>
+            12 événements possibles : pluie, éruption, vent glacial, canicule, tempête, brouillard, orage, floraison,
+            tempête de sable, raz-de-marée, brume forestière, arc-en-ciel (environ 2,9 % chacun).<br><br>
+            Un événement climatique n'autorise que certains types de Pokémon : la pluie fait apparaître surtout des
+            types eau et électrique.
+          </div>
+        </div>
+        <div class="event-card">
+          <div class="event-card-head red">Raid · 1 semaine <span class="cmd">désactivé</span></div>
+          <div class="event-card-body">
+            Un raid est lancé chaque jour à <b>20 h</b>, un seul par jour. Le boss est tiré au hasard parmi ceux
+            qui sont valides.<br><br>
+            <b>Récompense shiny :</b> chaque joueur qui gagne a 1 chance sur 16 d'obtenir un Pokémon shiny.
+          </div>
+        </div>
+        <div class="event-card">
+          <div class="event-card-head yellow">Rocket · 1 mois</div>
+          <div class="event-card-body">
+            L'équipe Rocket revient sur le serveur pour une fenêtre d'un mois. Après sa fin, il ne peut pas être
+            rappelé pendant <b>2 mois</b>. Un membre habilité peut y mettre fin tout de suite.
+          </div>
+        </div>
+        <div class="event-card">
+          <div class="event-card-head green">Formes régionales · 1 semaine</div>
+          <div class="event-card-body">
+            Les spawns peuvent être des formes régionales <b>Alola</b> ou <b>Galar</b>. À chaque spawn, il y a
+            <b>40 %</b> de chances d'obtenir une forme régionale ; la région est ensuite tirée 50/50.
+          </div>
+        </div>
+      </div>
+
+      <h4>La boucle automatique</h4>
+
+      <p>
+        Indépendamment du planner, une boucle lance un événement toutes les <b>20 à 25 minutes</b>. Elle ne
+        fonctionne que si au moins une personne est dans le salon vocal.
+      </p>
+
+      <table class="wiki-table">
+        <thead>
+          <tr><th>Événement</th><th>Quand</th><th>Chances</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Spawn Pokémon</td><td>Toujours</td><td><span class="prob prob-blue">33 %</span> (<span class="prob prob-red">25 %</span> le mardi)</td></tr>
+          <tr><td>Devine le Pokémon</td><td>Toujours</td><td><span class="prob prob-blue">33 %</span> (<span class="prob prob-red">25 %</span> le mardi)</td></tr>
+          <tr><td>Quiz Pokémon</td><td>Toujours</td><td><span class="prob prob-blue">33 %</span> (<span class="prob prob-red">25 %</span> le mardi)</td></tr>
+          <tr><td>Marché noir</td><td>Mardi de 20 h à minuit</td><td><span class="prob prob-blue">25 %</span></td></tr>
+        </tbody>
+      </table>
+
+      <div class="wiki-note">
+        <strong>Événements désactivés :</strong> l'événement Dupont et le Raid existent dans le code mais sont
+        actuellement désactivés.
       </div>
     </section>
 
@@ -541,7 +627,7 @@
           <tr><td><span class="cmd">!spawn</span></td><td>Forcer l'apparition d'un Pokémon, !spawn @personne nom_poke shinyrate (1/shinyrate) </td><td>Admin</td></tr>
           <tr><td><span class="cmd">!quiz</span></td><td>Lancer un quiz manuellement</td><td>Admin</td></tr>
           <tr><td><span class="cmd">!devine</span></td><td>Lancer une devinette manuellement</td><td>Admin</td></tr>
-          <tr><td><span class="cmd">!event_dupont</span></td><td>Déclencher l'événement Dupont</td><td>Admin</td></tr>
+          <tr><td><span class="cmd">!event_dupont</span></td><td>Déclencher l'événement Dupont (actuellement désactivé)</td><td>Admin</td></tr>
           <tr><td><span class="cmd">!ban @personne</span> / <span class="cmd">!unban @personne </span></td><td>Bannir ou débannir un joueur, être bannis bloque la participation au différents évènements</td><td>Admin</td></tr>
           <tr><td><span class="cmd">!addmoney @personne somme</span></td><td>Ajouter des Croco Dollars à un joueur</td><td>Admin</td></tr>
           <tr><td><span class="cmd">!removemoney @personne somme</span></td><td>Enlever des Croco Dollars à un joueur</td><td>Admin</td></tr>
