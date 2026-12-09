@@ -787,6 +787,15 @@
           <tr><td>debuff_defense_spe</td><td>−1 Défense Spé de la cible (en plus des dégâts)</td></tr>
         </tbody>
       </table>
+
+      <p>
+        Chaque stat a un <b>stage</b> compris entre <b>−6 et +6</b>, qui part de 0. Un buff ou un debuff
+        l'augmente ou le diminue d'1. Le stage multiplie la stat :
+      </p>
+      <ul>
+        <li>si <b>s ≥ 0</b> : multiplicateur = (2 + s) / 2</li>
+        <li>si <b>s &lt; 0</b> : multiplicateur = 2 / (2 − s)</li>
+      </ul>
     </section>
 
     <!-- ── COMMANDES ──────────────────────────────── -->
