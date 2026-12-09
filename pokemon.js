@@ -178,9 +178,9 @@ const genMeta = {
         <td><strong>${a.name}</strong></td>
         <td><span class="type-badge type-${a.type.toLowerCase()}">${a.type}</span></td>
         <td>${categoryIcon[a.category] ?? ""} ${a.category}</td>
-        <td>${a.damage ?? "—"}</td>
-        <td>${a.effect ?? "—"}</td>
-        <td>${a.probas_effect != null ? Math.round(a.probas_effect * 100) + " %" : "—"}</td>
+        <td>${a.damage ?? ""}</td>
+        <td>${a.effect ?? ""}</td>
+        <td>${a.probas_effect != null ? Math.round(a.probas_effect * 100) + " %" : ""}</td>
       </tr>
     `).join("");
   

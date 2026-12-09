@@ -719,35 +719,38 @@
       <h2><span class="section-num">9</span> Attaques</h2>
       <p>Consultez la liste complète des attaques disponibles.</p>
 
+      <button class="gen-card" onclick="toggleAttaque()" id="atk-btn">
+        <div class="gen-card-num">ATTAQUES</div>
+        <div class="gen-card-name">Voir la liste</div>
+      </button>
+
+      <div class="gen-panel" id="atk-panel" style="display:none;">
+        <div class="gen-panel-header">
+          <span>Liste des attaques</span>
+          <button class="gen-panel-close" onclick="closeAttaque()">✕</button>
+        </div>
+        <div class="gen-panel-content" id="atk-panel-content">
+          <div class="gen-loading">Chargement...</div>
+        </div>
+      </div>
+
+
       <h3 id="status">Status</h3>
 
       <p>Les attaques peuvent appliquer un effet de statut à la cible, avec une certaine probabilité.</p>
 
       <table class="wiki-table">
         <thead>
-          <tr><th>Statut</th><th>Effet sur le Pokémon</th><th>Perte de PV</th></tr>
+          <tr><th>Effet (nom dans le JSON)</th><th>Statut</th><th>Effet sur le Pokémon</th><th>Perte de PV</th></tr>
         </thead>
         <tbody>
-          <tr><td>Brûlure</td><td>Attaques physiques divisées par 2</td><td>1/16 des PV max (6,25 %) à chaque fin de tour</td></tr>
-          <tr><td>Poison</td><td>Aucun malus sur les actions</td><td>1/8 des PV max (12,5 %) à chaque fin de tour</td></tr>
-          <tr><td>Paralysie</td><td>25 % de chance de ne pas agir à chaque tour, vitesse divisée par 2</td><td>Aucune</td></tr>
-          <tr><td>Sommeil</td><td>Ne peut pas agir pendant 1 à 3 tours</td><td>Aucune</td></tr>
-          <tr><td>Gel</td><td>Ne peut pas agir ; 20 % de chance de dégeler à chaque tour</td><td>Aucune</td></tr>
-        </tbody>
-      </table>
-
-      <table class="wiki-table">
-        <thead>
-          <tr><th>Effet (nom dans le JSON)</th><th>Ce que ça fait</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>brule</td><td>Brûle la cible : dégâts à chaque tour</td></tr>
-          <tr><td>poison</td><td>Empoisonne : dégâts à chaque tour</td></tr>
-          <tr><td>empoisonnement grave</td><td>Poison aggravé, dégâts qui augmentent à chaque tour</td></tr>
-          <tr><td>paralysis</td><td>Paralyse : vitesse réduite, risque de ne pas agir</td></tr>
-          <tr><td>sommeil</td><td>Endort la cible pendant plusieurs tours</td></tr>
-          <tr><td>endormissement</td><td>Endort la cible (même famille que sommeil)</td></tr>
-          <tr><td>freeze</td><td>Gèle la cible : elle ne peut plus agir jusqu'à dégel</td></tr>
+          <tr><td>brule</td><td>Brûlure</td><td>Attaques physiques divisées par 2</td><td>1/16 des PV max (6,25 %) à chaque fin de tour</td></tr>
+          <tr><td>poison</td><td>Poison</td><td>Aucun malus sur les actions</td><td>1/8 des PV max (12,5 %) à chaque fin de tour</td></tr>
+          <tr><td>empoisonnement grave</td><td>Poison aggravé</td><td>Dégâts qui augmentent à chaque tour</td><td>Augmente à chaque tour</td></tr>
+          <tr><td>paralysis</td><td>Paralysie</td><td>25 % de chance de ne pas agir à chaque tour, vitesse divisée par 2</td><td>Aucune</td></tr>
+          <tr><td>sommeil</td><td>Sommeil</td><td>Ne peut pas agir pendant 1 à 3 tours</td><td>Aucune</td></tr>
+          <tr><td>endormissement</td><td>Sommeil</td><td>Même effet que le sommeil</td><td>Aucune</td></tr>
+          <tr><td>freeze</td><td>Gel</td><td>Ne peut pas agir ; 20 % de chance de dégeler à chaque tour</td><td>Aucune</td></tr>
         </tbody>
       </table>
 
@@ -772,21 +775,6 @@
           <tr><td>debuff_defense_spe</td><td>−1 Défense Spé de la cible (en plus des dégâts)</td></tr>
         </tbody>
       </table>
-
-      <button class="gen-card" onclick="toggleAttaque()" id="atk-btn">
-        <div class="gen-card-num">ATTAQUES</div>
-        <div class="gen-card-name">Voir la liste</div>
-      </button>
-
-      <div class="gen-panel" id="atk-panel" style="display:none;">
-        <div class="gen-panel-header">
-          <span>Liste des attaques</span>
-          <button class="gen-panel-close" onclick="closeAttaque()">✕</button>
-        </div>
-        <div class="gen-panel-content" id="atk-panel-content">
-          <div class="gen-loading">Chargement...</div>
-        </div>
-      </div>
     </section>
 
     <!-- ── COMMANDES ──────────────────────────────── -->
