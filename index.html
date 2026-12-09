@@ -20,7 +20,6 @@
   <div class="header-sep"></div>
   <nav class="header-nav">
     <a href="#fonctionnement">Fonctionnement</a>
-    <a href="#actu">Actu du week-end</a>
 
     <a href="#regions">Régions</a>
     <a href="#evolution">Évolution</a>
@@ -41,16 +40,16 @@
     <div class="nav-section">
       <div class="nav-section-title">Introduction</div>
       <a href="#nouveautes"><span class="nav-icon"></span> Nouveautés 5G</a>
+      <a href="#starter"><span class="nav-icon"></span> Pokémon de départ</a>
+      <a href="#ihm"><span class="nav-icon"></span> Interface web (IHM)</a>
       <a href="#fonctionnement"><span class="nav-icon"></span> Événements</a>
       <a href="#planner"><span class="nav-icon"></span> Planner d'événements</a>
-      <a href="#actu"><span class="nav-icon"></span> Actu du week-end</a>
     </div>
     <div class="nav-divider"></div>
     <div class="nav-section">
       <div class="nav-section-title">Gameplay</div>
       <a href="#regions"><span class="nav-icon"></span> Régions</a>
       <a href="#peche"><span class="nav-icon"></span> Pêche</a>
-      <a href="#arenes"><span class="nav-icon"></span> Arènes</a>
       <a href="#evolution"><span class="nav-icon"></span> Évolution & XP</a>
     </div>
     <div class="nav-divider"></div>
@@ -108,15 +107,111 @@
     <section id="nouveautes" class="wiki-section">
       <h2><span class="section-num">1</span> Nouveautés de la version 5G</h2>
       <ul class="update-list">
-        <li>Actu du week-end</li>
-        <li>Nouveau jeu du casino</li>
-         <li>Ajout d'un receleur qui peut vous racheter certains objets</li>
+        <li>Ajout d'une IHM (interface web)</li>
+        <li>Nouvelle commande <span class="cmd">!starter</span> : si tu n'as encore aucun Pokémon, elle te propose 3 Pokémon au hasard pour choisir ton Pokémon de départ</li>
+        <li><b>Rework :</b> 100 % de chances de capture avec un <span class="cmd">!catch</span></li>
+        <li><b>Commandes retirées :</b> <span class="cmd">!badge</span> et <span class="cmd">!battle</span></li>
+        <li>Nouvelles attaques avec des statuts (gel, brûlure, baisse ou hausse de stats, ...)</li>
+        <li><b>Buff du chenil :</b> œuf : 50 XP toutes les 30 minutes (soit 4 h pour un œuf). Pokémon : 30 XP toutes les 30 minutes.</li>
+      </ul>
+    </section>
+
+
+    <!-- ── STARTER ────────────────────────────────── -->
+    <section id="starter" class="wiki-section">
+      <h2>Pokémon de départ</h2>
+
+      <p>
+        Si tu n'as encore aucun Pokémon, la commande <span class="cmd">!starter</span> te propose
+        <b>3 Pokémon au hasard</b> parmi les suivants. Tu as <b>2 minutes</b> pour en choisir un.
+      </p>
+
+      <div class="wiki-warning">
+        <strong>⚠️ Attention :</strong> si tu ne fais aucun choix dans les 2 minutes, tu devras
+        <b>attendre 5 heures</b> avant de pouvoir refaire la commande (tant que tu n'as toujours pas de Pokémon).
+      </div>
+
+      <div class="event-grid">
+          <div class="event-card">
+            <div class="event-card-head blue">Lixy</div>
+            <div class="event-card-body">
+              <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/403.png" alt="Lixy" width="96" height="96" loading="lazy" style="image-rendering:pixelated;display:block;margin:0 auto 8px;">
+              <b>Type :</b> Électrik<br>
+              <b>Attaques :</b> Charge, Eclair
+            </div>
+          </div>
+          <div class="event-card">
+            <div class="event-card-head blue">Mascaïman</div>
+            <div class="event-card-body">
+              <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/551.png" alt="Mascaïman" width="96" height="96" loading="lazy" style="image-rendering:pixelated;display:block;margin:0 auto 8px;">
+              <b>Type :</b> Sol / Ténèbres<br>
+              <b>Attaques :</b> Coupe, Seisme, Tranche-Nuit
+            </div>
+          </div>
+          <div class="event-card">
+            <div class="event-card-head blue">Griknot</div>
+            <div class="event-card-body">
+              <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/443.png" alt="Griknot" width="96" height="96" loading="lazy" style="image-rendering:pixelated;display:block;margin:0 auto 8px;">
+              <b>Type :</b> Dragon / Sol<br>
+              <b>Attaques :</b> Coupe, Dracochoc
+            </div>
+          </div>
+          <div class="event-card">
+            <div class="event-card-head blue">Tarsal</div>
+            <div class="event-card-body">
+              <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/280.png" alt="Tarsal" width="96" height="96" loading="lazy" style="image-rendering:pixelated;display:block;margin:0 auto 8px;">
+              <b>Type :</b> Psy / Fée<br>
+              <b>Attaques :</b> Pouvoir Lunaire, Psyko
+            </div>
+          </div>
+          <div class="event-card">
+            <div class="event-card-head blue">Charpenti</div>
+            <div class="event-card-body">
+              <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/532.png" alt="Charpenti" width="96" height="96" loading="lazy" style="image-rendering:pixelated;display:block;margin:0 auto 8px;">
+              <b>Type :</b> Combat<br>
+              <b>Attaques :</b> EcraseFace, Poing Comète, Ultimapoing
+            </div>
+          </div>
+          <div class="event-card">
+            <div class="event-card-head blue">Machoc</div>
+            <div class="event-card-body">
+              <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/66.png" alt="Machoc" width="96" height="96" loading="lazy" style="image-rendering:pixelated;display:block;margin:0 auto 8px;">
+              <b>Type :</b> Combat<br>
+              <b>Attaques :</b> Charge, Poing Karate
+            </div>
+          </div>
+          <div class="event-card">
+            <div class="event-card-head blue">Rozbouton</div>
+            <div class="event-card-body">
+              <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/406.png" alt="Rozbouton" width="96" height="96" loading="lazy" style="image-rendering:pixelated;display:block;margin:0 auto 8px;">
+              <b>Type :</b> Plante / Poison<br>
+              <b>Attaques :</b> Fouet Lianes
+            </div>
+          </div>
+      </div>
+    </section>
+
+    <!-- ── IHM ────────────────────────────────────── -->
+    <section id="ihm" class="wiki-section">
+      <h2><span class="section-num">2</span> Interface web (IHM)</h2>
+
+      <p>
+        Une page web, connectée à la même base que le bot, qui permet de consulter et d'utiliser ses données
+        de jeu. Les actions personnelles (combats, quiz, badges) demandent une <b>connexion avec son compte Discord</b>.
+      </p>
+
+      <ul>
+        <li><b>Combats</b> : choisir une équipe de 1 à 6 Pokémon de sa collection, puis affronter les dresseurs des différentes régions ou lancer le <b>mode Vagues</b> (voir <a href="#combats-dresseur">Combats de dresseur</a> et <a href="#combats-vagues">Combats par vagues</a>).</li>
+        <li><b>Quiz journalier</b> : une tentative par jour, remise à zéro à minuit (heure de Paris). Une bonne réponse offre un Pokémon.</li>
+        <li><b>Badges</b> : voir les badges obtenus.</li>
+        <li><b>Classement</b> : voir les joueurs les plus riches du serveur.</li>
+        <li><b>Pokédex</b> : voir sa collection (sprite, types, stats, XP et évolution à venir) et rechercher un Pokémon chez tous les dresseurs.</li>
       </ul>
     </section>
 
     <!-- ── FONCTIONNEMENT ─────────────────────────── -->
     <section id="fonctionnement" class="wiki-section">
-      <h2><span class="section-num">2</span> Fonctionnement des événements</h2>
+      <h2><span class="section-num">3</span> Fonctionnement des événements</h2>
 
       <p>
         Toutes les <b>20 à 25 minutes</b>, si au moins un membre est connecté au vocal, un événement parmi quatre
@@ -148,13 +243,6 @@
           </div>
         </div>
         <div class="event-card">
-          <div class="event-card-head green"> Événement Dupont (désactivé)</div>
-          <div class="event-card-body">
-            Un membre de la famille Dupont distribue des Croco Dollars. Soyez le premier à
-            cliquer sur le bouton pour empocher la somme.
-          </div>
-        </div>
-        <div class="event-card">
           <div class="event-card-head yellow">Marché noir</div>
           <div class="event-card-body">
             Un vendeur du marche noir apparait, vous avez la possibilité de lui acheter un oeuf.
@@ -171,32 +259,18 @@
         l'événement modifie le jeu : les Pokémon qui apparaissent, les raids, etc.
       </p>
 
-      <table class="wiki-table">
-        <thead>
-          <tr><th>Règle</th><th>Détail</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Rythme</td><td>Un tirage toutes les 2 semaines</td></tr>
-          <tr><td>Premier tirage</td><td>14 jours après le démarrage du bot, jamais le jour même</td></tr>
-          <tr><td>Choix</td><td>Chacun des 4 événements a <span class="prob prob-blue">25 %</span> de chances d'être tiré</td></tr>
-          <tr><td>Rocket</td><td>Jamais au tout premier tirage, et pas avant 2 mois après sa fin. Pendant ces périodes, les 3 autres ont chacun <span class="prob prob-blue">33 %</span></td></tr>
-          <tr><td>Tirage forcé</td><td>Un membre habilité peut choisir l'événement et l'heure du tirage</td></tr>
-          <tr><td>Redémarrage</td><td>Le planner oublie le compte à rebours : un redémarrage du bot repart sur 14 jours</td></tr>
-        </tbody>
-      </table>
-
       <h4>Les événements du planner</h4>
 
       <div class="event-grid">
         <div class="event-card">
           <div class="event-card-head blue">Climat · 1 semaine</div>
           <div class="event-card-body">
-            Le temps change régulièrement. Toutes les 2 heures, en journée, il y a <b>35 %</b> de chances qu'un
-            événement climatique commence.<br><br>
+            Le temps change régulièrement. Toutes les 2 heures, <b>uniquement pendant la journée</b> (6h00 à 19h59, heure de Paris), il y a
+            <b>35 %</b> de chances qu'un événement climatique commence. Il n'y a jamais de Climat la nuit.<br><br>
             12 événements possibles : pluie, éruption, vent glacial, canicule, tempête, brouillard, orage, floraison,
             tempête de sable, raz-de-marée, brume forestière, arc-en-ciel (environ 2,9 % chacun).<br><br>
-            Un événement climatique n'autorise que certains types de Pokémon : la pluie fait apparaître surtout des
-            types eau et électrique.
+            Un événement climatique n'autorise que certains types de Pokémon (voir le tableau ci-dessous).<br><br>
+            <b>Taux shiny :</b> inchangé 1/64.
           </div>
         </div>
         <div class="event-card">
@@ -211,17 +285,52 @@
           <div class="event-card-head yellow">Rocket · 1 mois</div>
           <div class="event-card-body">
             L'équipe Rocket revient sur le serveur pour une fenêtre d'un mois. Après sa fin, il ne peut pas être
-            rappelé pendant <b>2 mois</b>. Un membre habilité peut y mettre fin tout de suite.
+            rappelé pendant <b>2 mois</b>. Un membre habilité peut y mettre fin tout de suite.<br><br>
+            <b>Pendant Rocket :</b> les autres événements peuvent tout de même être lancés, à condition que
+            <b>2 semaines</b> se soient écoulées depuis le début de Rocket.<br><br>
+            <b>Vol des Pokémon :</b> pendant Rocket, tous vos Pokémon sont volés par la Team Rocket. Pour les
+            récupérer, il faut <b>battre tous les membres de la Team Rocket</b> de la région Rocket, puis utiliser
+            <span class="cmd">!restorerocket</span>.<br><br>
+            <b>Attention :</b> si vous n'avez pas récupéré vos Pokémon dans le mois qui suit le début de l'événement,
+            ils sont <b>perdus pour toujours</b>.
           </div>
         </div>
         <div class="event-card">
           <div class="event-card-head green">Formes régionales · 1 semaine</div>
           <div class="event-card-body">
             Les spawns peuvent être des formes régionales <b>Alola</b> ou <b>Galar</b>. À chaque spawn, il y a
-            <b>40 %</b> de chances d'obtenir une forme régionale ; la région est ensuite tirée 50/50.
+            <b>40 %</b> de chances d'obtenir une forme régionale ; la région est ensuite tirée 50/50.<br><br>
+            <b>Taux shiny :</b> inchangé 1/64.
           </div>
         </div>
       </div>
+
+      <h4>Climat : types de Pokémon</h4>
+
+      <p>
+        Sans événement climatique, le filtre dépend de l'heure (heure de Paris) : <b>jour</b> de 6h00 à 19h59
+        (Normal, Plante, Insecte, Vol) ou <b>nuit</b> de 20h00 à 5h59 (Ténèbres, Spectre, Poison). Un événement climatique dure <b>2 heures</b> et remplace ce filtre.
+      </p>
+
+      <table class="wiki-table">
+        <thead>
+          <tr><th>Événement</th><th>Types</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>🌧️ Pluie</td><td>Eau, Électrik</td></tr>
+          <tr><td>🌋 Éruption</td><td>Feu, Roche, Sol</td></tr>
+          <tr><td>❄️ Vent glacial</td><td>Glace, Eau</td></tr>
+          <tr><td>☀️ Canicule</td><td>Feu, Sol, Roche</td></tr>
+          <tr><td>🌪️ Tempête</td><td>Vol, Électrik</td></tr>
+          <tr><td>🌫️ Brouillard</td><td>Spectre, Ténèbres, Poison</td></tr>
+          <tr><td>⚡ Orage</td><td>Électrik, Eau</td></tr>
+          <tr><td>🌱 Floraison</td><td>Plante, Insecte, Fée</td></tr>
+          <tr><td>🏜️ Tempête de sable</td><td>Sol, Roche, Acier</td></tr>
+          <tr><td>🌊 Raz de marée</td><td>Eau, Glace</td></tr>
+          <tr><td>🌲 Brume forestière</td><td>Plante, Insecte, Poison</td></tr>
+          <tr><td>🌈 Arc-en-ciel</td><td>Fée, Psy, Vol</td></tr>
+        </tbody>
+      </table>
 
       <h4>La boucle automatique</h4>
 
@@ -242,21 +351,9 @@
         </tbody>
       </table>
 
-      <div class="wiki-note">
-        <strong>Événements désactivés :</strong> l'événement Dupont et le Raid existent dans le code mais sont
-        actuellement désactivés.
-      </div>
     </section>
 
 
-
-    <!-- ── atcu ────────────────────────────────── -->
-    <section id="actu" class="wiki-section">
-      <h2><span class="section-num">3</span> Actu du week-end</h2>
-      <ul class="update-list">
-        <li>Dans un nouveau channel, "actu", des actualités apparaitront le week-end de 20h à 00h, il n'y a qu'une actu par jour et il n'est possible que de participer qu'a une actu par jour</li>
-      </ul>
-    </section>
 
     <!-- ── REGIONS ────────────────────────────────── -->
     <section id="regions" class="wiki-section">
@@ -307,36 +404,67 @@
         </tbody>
       </table>
 
-      <h3 id="arenes">Arènes</h3>
-
-      <p>
-        Commande : <span class="cmd">!battle</span>. Choisissez un champion et composez votre équipe
-        (6 Pokémon max, tirés de votre Pokédex).
-      </p>
+      <h3 id="combats-dresseur">Combats de dresseur</h3>
 
       <table class="wiki-table">
         <thead>
           <tr><th>Situation</th><th>Récompense</th></tr>
         </thead>
         <tbody>
+          <tr><td>Victoire avec un badge jamais obtenu</td><td><b>500 Croco Dollars</b> + 20 XP pour chaque Pokémon de ton équipe</td></tr>
+          <tr><td>Victoire avec un badge déjà possédé</td><td><b>20 Croco Dollars</b> + 20 XP pour chaque Pokémon de ton équipe</td></tr>
+        </tbody>
+      </table>
+
+      <p>Le badge n'est donné qu'une seule fois.</p>
+
+      <h3 id="combats-vagues">Combats par vagues</h3>
+
+      <p>
+        Tu choisis <b>1 à 6 Pokémon</b> et tu enchaînes les vagues jusqu'à ce que toute ton équipe soit K.O.
+        Tu gagnes une vague quand tous les ennemis sont K.O. Entre deux vagues, toute ton équipe récupère ses PV
+        et ses statuts.
+      </p>
+
+      <p>Le mode compte <b>10 paliers</b> de 5 vagues chacun, de la vague 1 à la vague 50.</p>
+
+      <table class="wiki-table">
+        <thead>
           <tr>
-            <td> 1ʳᵉ victoire contre un champion</td>
-            <td><b>Badge</b> + <b>500 Croco Dollars</b> + 20 XP par Pokémon</td>
+            <th>Palier</th>
+            <th>Vagues</th>
+            <th>Taille de l'équipe ennemie</th>
+            <th>Somme des stats de base</th>
+            <th>Pokémon disponibles</th>
+            <th>Croco Dollars</th>
+            <th>XP</th>
           </tr>
-          <tr>
-            <td> Victoire (déjà battu)</td>
-            <td><b>20 Croco Dollars</b> + 20 XP par Pokémon</td>
-          </tr>
-          <tr>
-            <td> Défaite</td>
-            <td>Aucune récompense</td>
-          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Débutant I</td><td>1–5</td><td>2</td><td>180–250</td><td>42</td><td>10</td><td>10</td></tr>
+          <tr><td>Débutant II</td><td>6–10</td><td>2</td><td>250–300</td><td>88</td><td>20</td><td>20</td></tr>
+          <tr><td>Intermédiaire I</td><td>11–15</td><td>3</td><td>300–350</td><td>127</td><td>30</td><td>30</td></tr>
+          <tr><td>Intermédiaire II</td><td>16–20</td><td>3</td><td>350–400</td><td>55</td><td>40</td><td>40</td></tr>
+          <tr><td>Confirmé I</td><td>21–25</td><td>4</td><td>400–450</td><td>101</td><td>50</td><td>50</td></tr>
+          <tr><td>Confirmé II</td><td>26–30</td><td>4</td><td>450–500</td><td>166</td><td>50</td><td>50</td></tr>
+          <tr><td>Expert I</td><td>31–35</td><td>5</td><td>500–560</td><td>117</td><td>60</td><td>60</td></tr>
+          <tr><td>Expert II</td><td>36–40</td><td>5</td><td>560–660</td><td>74</td><td>60</td><td>60</td></tr>
+          <tr><td>Maître I</td><td>41–45</td><td>6</td><td>660–700</td><td>21</td><td>70</td><td>70</td></tr>
+          <tr><td>Maître II</td><td>46–50</td><td>6</td><td>660–720</td><td>22</td><td>100</td><td>100</td></tr>
         </tbody>
       </table>
 
       <div class="wiki-note">
-        <strong>Badges :</strong> Consultez vos badges obtenus avec <span class="cmd">!badge</span>.
+        <strong>Récompenses par palier :</strong> données une seule fois, à la fin du palier (vague 5, 10, 15, … 50).
+        Elles vont aux Croco Dollars et à l'XP de chaque Pokémon de l'équipe.
       </div>
+
+      <ul>
+        <li><b>Stats des ennemis :</b> tirés au hasard parmi les Pokémon normaux dont la somme des stats de base est dans la fourchette du palier. Le plus fort total est 720 (Arceus).</li>
+        <li><b>IV ennemis :</b> le minimum augmente de 5 toutes les 5 vagues (0 à la vague 1, 5 à la vague 5, etc.), jusqu'à 31 à partir de la vague 31. Le maximum est toujours 31.</li>
+        <li><b>Shiny :</b> chaque Pokémon ennemi a 1 chance sur 64 d'être shiny. Un badge « ✨ Shiny » s'affiche alors.</li>
+        <li><b>Fin de partie :</b> la vague 50 gagnée termine le mode avec le message « Toutes les vagues sont terminées ! ». Une défaite (toute ton équipe K.O.) arrête la partie avant.</li>
+      </ul>
 
       <h3> Spawn régional</h3>
       <p>
@@ -495,18 +623,6 @@
           </div>
         </div>
 
-         <div class="event-card">
-          <div class="event-card-head red">Jeu de la roue</div>
-          <div class="event-card-body">
-            Lancer la roue avec un Jeton, les jetons sont détenus par les Dupont</b>.<br><br>
-            50 💰🐊  : 30% <br>
-            1 Jeton :  20%  <br>
-            100 💰🐊 : 20%<br>
-            150 💰🐊 :  15%<br>
-            300 💰🐊 : 10% <br>
-            500 💰🐊 : 5%<br>
-          </div>
-        </div>
 
 
       </div>
@@ -606,8 +722,6 @@
           <tr><td><span class="cmd">!inventaire</span></td><td>Voir ses objets</td><td>Joueur</td></tr>
           <tr><td><span class="cmd">!region</span></td><td>Choisir / afficher sa région</td><td>Joueur</td></tr>
           <tr><td><span class="cmd">!peche</span></td><td>Lancer sa canne à pêche (en DM région)</td><td>Joueur</td></tr>
-          <tr><td><span class="cmd">!battle</span></td><td>Affronter un champion d'arène</td><td>Joueur</td></tr>
-          <tr><td><span class="cmd">!badge</span></td><td>Voir ses badges d'arène</td><td>Joueur</td></tr>
           <tr><td><span class="cmd">!money</span></td><td>Voir son nombre de Croco dollars</td><td>Joueur</td></tr>
           <tr><td><span class="cmd">!pay @personne somme</span></td><td>Permet de donner des Croco dollars à une personne</td><td>Joueur</td></tr>
           <tr><td><span class="cmd">!richest</span></td><td>Voir les plus riches du serveur</td><td>Joueur</td></tr>
@@ -615,6 +729,8 @@
           <tr><td><span class="cmd">!chenil nom_pokemon</span></td><td>Déposer un de ses pokémon au chenil</td><td>Joueur</td></tr>
           <tr><td><span class="cmd">!retirer_chenil</span></td><td>Retirer son pokémon du chenil</td><td>Joueur</td></tr>
           <tr><td><span class="cmd">!receleur</span></td><td>Appeler le receleur</td><td>Joueur</td></tr>
+          <tr><td><span class="cmd">!restorerocket</span></td><td>Récupérer ses Pokémon volés par la Team Rocket (après avoir battu tous ses membres)</td><td>Joueur</td></tr>
+          <tr><td><span class="cmd">!starter</span></td><td>Choisis ton Pokémon de départ parmi 3 au hasard (uniquement si tu n'en as aucun)</td><td>Joueur</td></tr>
         </tbody>
       </table>
 
@@ -627,7 +743,6 @@
           <tr><td><span class="cmd">!spawn</span></td><td>Forcer l'apparition d'un Pokémon, !spawn @personne nom_poke shinyrate (1/shinyrate) </td><td>Admin</td></tr>
           <tr><td><span class="cmd">!quiz</span></td><td>Lancer un quiz manuellement</td><td>Admin</td></tr>
           <tr><td><span class="cmd">!devine</span></td><td>Lancer une devinette manuellement</td><td>Admin</td></tr>
-          <tr><td><span class="cmd">!event_dupont</span></td><td>Déclencher l'événement Dupont (actuellement désactivé)</td><td>Admin</td></tr>
           <tr><td><span class="cmd">!ban @personne</span> / <span class="cmd">!unban @personne </span></td><td>Bannir ou débannir un joueur, être bannis bloque la participation au différents évènements</td><td>Admin</td></tr>
           <tr><td><span class="cmd">!addmoney @personne somme</span></td><td>Ajouter des Croco Dollars à un joueur</td><td>Admin</td></tr>
           <tr><td><span class="cmd">!removemoney @personne somme</span></td><td>Enlever des Croco Dollars à un joueur</td><td>Admin</td></tr>
@@ -638,10 +753,31 @@
           <tr><td><span class="cmd">!setevo @personne nom_pokemon nom_pokemon_evolution fichier_json</span></td><td>Modife l'évolution d'un pokémon d'un joueur</td><td>Admin</td></tr>
           <tr><td><span class="cmd">!tempspawn</span></td><td>Affiche dans combien de temps le spawn régional aura lieux (pour chaque joueur)</td><td>Admin</td></tr>
           <tr><td><span class="cmd">!marchenoir</span></td><td>Fait appaître le vendeur du marché noir</td><td>Admin</td></tr>
-          <tr><td><span class="cmd">!actu_test</span></td><td>Fait apparaître une actu (seulement visuelle, on ne peut pas y accéder)</td><td>Admin</td></tr>
           
 
           
+          <tr><td><span class="cmd">!shutdown</span></td><td>Arrête le bot</td><td>Admin</td></tr>
+          <tr><td><span class="cmd">!timecheck</span></td><td>Indique dans combien de temps la tâche check_voice_channel s'exécutera</td><td>Admin</td></tr>
+          <tr><td><span class="cmd">!timeevent</span></td><td>Indique le temps restant avant le prochain event du vocal</td><td>Admin</td></tr>
+          <tr><td><span class="cmd">!raid</span></td><td>Lance un raid (indisponible si les variables et JSON raid manquent)</td><td>Admin</td></tr>
+          <tr><td><span class="cmd">!prochainevent nom_event [quand]</span></td><td>Choisit le prochain event et l'heure du tirage (climat, raid, rocket, forme_regionale ; quand : maintenant, 30m, 2h, 3j ou JJ/MM HH:MM)</td><td>Admin</td></tr>
+          <tr><td><span class="cmd">!finevent</span></td><td>Termine la semaine en cours (climat, raid, formes régionales)</td><td>Admin</td></tr>
+          <tr><td><span class="cmd">!finrocket</span></td><td>Met fin à la Team Rocket tout de suite</td><td>Admin</td></tr>
+          <tr><td><span class="cmd">!statutevent</span></td><td>Affiche l'event en cours et le prochain tirage</td><td>Admin</td></tr>
+          <tr><td><span class="cmd">!climat_on</span></td><td>Active le système climatique</td><td>Admin</td></tr>
+          <tr><td><span class="cmd">!climat_off</span></td><td>Désactive le système climatique</td><td>Admin</td></tr>
+          <tr><td><span class="cmd">!climat_status</span></td><td>Affiche l'état climatique courant</td><td>Admin</td></tr>
+          <tr><td><span class="cmd">!climat_list</span></td><td>Liste les événements climatiques disponibles</td><td>Admin</td></tr>
+          <tr><td><span class="cmd">!climat_force event heures</span></td><td>Force un événement climatique (2 h par défaut)</td><td>Admin</td></tr>
+          <tr><td><span class="cmd">!forme_regionale_on</span></td><td>Active l'event Formes régionales</td><td>Admin</td></tr>
+          <tr><td><span class="cmd">!forme_regionale_off</span></td><td>Désactive l'event Formes régionales</td><td>Admin</td></tr>
+          <tr><td><span class="cmd">!give @personne nom_objet</span></td><td>Donne un objet à un joueur</td><td>Admin</td></tr>
+          <tr><td><span class="cmd">!inventaire_vide @personne</span></td><td>Vide l'inventaire d'un joueur</td><td>Admin</td></tr>
+          <tr><td><span class="cmd">!givebadge id [@personne]</span></td><td>Attribue un badge à un joueur (soi-même par défaut)</td><td>Admin</td></tr>
+          <tr><td><span class="cmd">!add_chenil_xp @personne xp</span></td><td>Ajoute de l'XP au chenil d'un joueur</td><td>Admin</td></tr>
+          <tr><td><span class="cmd">!eventrocket</span></td><td>Réinitialise les captures de la Team Rocket</td><td>Admin</td></tr>
+          <tr><td><span class="cmd">!remove_pokemon @personne nom_pokemon</span></td><td>Retire un Pokémon du Pokédex d'un joueur</td><td>Admin</td></tr>
+          <tr><td><span class="cmd">!boost_iv @personne nom_pokemon valeur</span></td><td>Augmente les IV d'un Pokémon d'un joueur</td><td>Admin</td></tr>
         </tbody>
       </table>
     </section>
