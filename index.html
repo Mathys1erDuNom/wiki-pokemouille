@@ -278,12 +278,17 @@
         <div class="event-card">
           <div class="event-card-head red">Raid · 1 semaine</div>
           <div class="event-card-body">
-            Un raid est lancé chaque jour à <b>20 h</b>, un seul par jour. Le boss est tiré au hasard parmi ceux
-            qui sont valides.<br><br>
+            Un raid est lancé chaque jour à <b>20 h</b>, un seul par jour. Le boss est un Pokémon <b>méga</b>, tiré au
+            hasard parmi ceux qui sont valides. Le raid est disponible pendant <b>4 heures</b>, et <b>tous les joueurs
+            peuvent participer</b>.<br><br>
+            <b>Participer :</b> quand un raid apparaît, envoie un de tes Pokémon pour l'affronter.<br><br>
+            <b>Dégâts :</b> ton Pokémon inflige des dégâts en fonction de son type et de ses stats.
+            Si son <b>Attaque</b> est plus élevée que son <b>Attaque Spéciale</b>, il attaque avec son Attaque et le boss
+            se défend avec sa <b>Défense</b> ; sinon il attaque avec son Attaque Spéciale et le boss se défend avec sa
+            <b>Défense Spéciale</b>.<br><br>
+            <b>Victoire :</b> si, à la fin des 4 heures, assez de dégâts ont été infligés au boss, tous ceux qui ont
+            participé remportent le Pokémon.<br><br>
             <b>Récompense shiny :</b> chaque joueur qui gagne a 1 chance sur 16 d'obtenir un Pokémon shiny.
-            <button class="gen-card" style="margin-top:10px" onclick="toggleJson('json/mega.json', 'Raid — mega.json')">
-              <div class="gen-card-name">Afficher mega.json</div>
-            </button>
           </div>
         </div>
         <div class="event-card">
@@ -306,22 +311,8 @@
             Les spawns peuvent être des formes régionales <b>Alola</b> ou <b>Galar</b>. À chaque spawn, il y a
             <b>40 %</b> de chances d'obtenir une forme régionale ; la région est ensuite tirée 50/50.<br><br>
             <b>Taux shiny :</b> inchangé 1/64.
-            <button class="gen-card" style="margin-top:10px" onclick="toggleJson('json/alola.json', 'Formes régionales — alola.json')">
-              <div class="gen-card-name">Afficher alola.json</div>
-            </button>
-            <button class="gen-card" style="margin-top:10px" onclick="toggleJson('json/galar.json', 'Formes régionales — galar.json')">
-              <div class="gen-card-name">Afficher galar.json</div>
-            </button>
           </div>
         </div>
-      </div>
-
-      <div class="gen-panel" id="json-panel" style="display:none;">
-        <div class="gen-panel-header">
-          <span id="json-panel-title"></span>
-          <button class="gen-panel-close" onclick="closeJson()">✕</button>
-        </div>
-        <div class="gen-panel-content" id="json-panel-content"></div>
       </div>
 
       <h4>Climat : types de Pokémon</h4>
@@ -652,7 +643,7 @@
 
     <!-- ── POKEMON ────────────────────────────────────── -->
     <section id="pokemon" class="wiki-section">
-      <h2><span class="section-num">8</span> Pokémon par génération & Oeufs</h2>
+      <h2><span class="section-num">8</span> Pokémon</h2>
       <p>Consultez la liste complète des Pokémon disponibles par génération.</p>
 
       <div class="gen-grid">
@@ -691,6 +682,24 @@
         </button>
       </div>
 
+      <div class="gen-grid">
+        <button class="gen-card" onclick="toggleGen('mega')">
+          <div class="gen-card-num">MÉGA</div>
+          <div class="gen-card-name">Formes méga</div>
+          <div class="gen-card-range">mega.json</div>
+        </button>
+        <button class="gen-card" onclick="toggleGen('alola')">
+          <div class="gen-card-num">ALOLA</div>
+          <div class="gen-card-name">Formes régionales Alola</div>
+          <div class="gen-card-range">alola.json</div>
+        </button>
+        <button class="gen-card" onclick="toggleGen('galar')">
+          <div class="gen-card-num">GALAR</div>
+          <div class="gen-card-name">Formes régionales Galar</div>
+          <div class="gen-card-range">galar.json</div>
+        </button>
+      </div>
+
       <!-- Panneau d'affichage -->
       <div class="gen-panel" id="gen-panel" style="display:none;">
         <div class="gen-panel-header">
@@ -713,6 +722,19 @@
       <h3 id="status">Status</h3>
 
       <p>Les attaques peuvent appliquer un effet de statut à la cible, avec une certaine probabilité.</p>
+
+      <table class="wiki-table">
+        <thead>
+          <tr><th>Statut</th><th>Effet sur le Pokémon</th><th>Perte de PV</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Brûlure</td><td>Attaques physiques divisées par 2</td><td>1/16 des PV max (6,25 %) à chaque fin de tour</td></tr>
+          <tr><td>Poison</td><td>Aucun malus sur les actions</td><td>1/8 des PV max (12,5 %) à chaque fin de tour</td></tr>
+          <tr><td>Paralysie</td><td>25 % de chance de ne pas agir à chaque tour, vitesse divisée par 2</td><td>Aucune</td></tr>
+          <tr><td>Sommeil</td><td>Ne peut pas agir pendant 1 à 3 tours</td><td>Aucune</td></tr>
+          <tr><td>Gel</td><td>Ne peut pas agir ; 20 % de chance de dégeler à chaque tour</td><td>Aucune</td></tr>
+        </tbody>
+      </table>
 
       <table class="wiki-table">
         <thead>

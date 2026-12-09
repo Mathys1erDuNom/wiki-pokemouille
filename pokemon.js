@@ -13,6 +13,9 @@ const genMeta = {
     gen4: { label: "GEN IV — Sinnoh", file: "json/pokemon_gen4_normal.json" },
     gen5: { label: "GEN V — Unys",  file: "json/pokemon_gen5_normal.json" },
     oeufs: { label: "oeufs",  file: "json/oeufs.json" },
+    mega: { label: "Formes méga",  file: "json/mega.json" },
+    alola: { label: "Formes régionales Alola",  file: "json/alola.json" },
+    galar: { label: "Formes régionales Galar",  file: "json/galar.json" },
   };
 
   
