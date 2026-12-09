@@ -191,9 +191,9 @@ const genMeta = {
             <th>Nom</th>
             <th>Type</th>
             <th>Catégorie</th>
-            <th>Dégâts</th>
+            <th>Puissance</th>
             <th>Effet</th>
-            <th>Probabilité</th>
+            <th>Probabilité effet</th>
           </tr>
         </thead>
         <tbody>${rows}</tbody>
