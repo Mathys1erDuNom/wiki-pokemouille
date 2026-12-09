@@ -1,3 +1,11 @@
+// Données lues depuis data-wiki.js (marche en double-clic, sans serveur)
+async function loadJson(path) {
+  if (window.WIKI_DATA && window.WIKI_DATA[path]) return window.WIKI_DATA[path];
+  const res = await fetch(path);
+  if (!res.ok) throw new Error("Fichier introuvable");
+  return res.json();
+}
+
 const genMeta = {
     gen1: { label: "GEN I — Kanto",  file: "json/pokemon_gen1_normal.json" },
     gen2: { label: "GEN II — Johto", file: "json/pokemon_gen2_normal.json" },
@@ -32,9 +40,7 @@ const genMeta = {
     panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
   
     try {
-      const res = await fetch(genMeta[genKey].file);
-      if (!res.ok) throw new Error("Fichier introuvable");
-      const data = await res.json();
+      const data = await loadJson(genMeta[genKey].file);
       renderPokemonList(data, content);
     } catch (e) {
       content.innerHTML = `<div class="gen-error">Impossible de charger le fichier JSON.<br><small>${e.message}</small></div>`;
@@ -110,9 +116,7 @@ const genMeta = {
     panel.style.display = "block";
     panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
     try {
-      const res = await fetch(file);
-      if (!res.ok) throw new Error("Fichier introuvable");
-      renderPokemonList(await res.json(), content);
+      renderPokemonList(await loadJson(file), content);
     } catch (e) {
       content.innerHTML = `<div class="gen-error">Impossible de charger le fichier JSON.<br><small>${e.message}</small></div>`;
     }
@@ -141,9 +145,7 @@ const genMeta = {
     panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
   
     try {
-      const res = await fetch("json/attack_data.json");
-      if (!res.ok) throw new Error("Fichier introuvable");
-      const data = await res.json();
+      const data = await loadJson("json/attack_data.json");
       renderAttaqueList(data, content);
     } catch (e) {
       content.innerHTML = `<div class="gen-error">Impossible de charger le fichier JSON.<br><small>${e.message}</small></div>`;
@@ -174,6 +176,8 @@ const genMeta = {
         <td><span class="type-badge type-${a.type.toLowerCase()}">${a.type}</span></td>
         <td>${categoryIcon[a.category] ?? ""} ${a.category}</td>
         <td>${a.damage ?? "—"}</td>
+        <td>${a.effect ?? "—"}</td>
+        <td>${a.probas_effect != null ? Math.round(a.probas_effect * 100) + " %" : "—"}</td>
       </tr>
     `).join("");
   
@@ -185,6 +189,8 @@ const genMeta = {
             <th>Type</th>
             <th>Catégorie</th>
             <th>Dégâts</th>
+            <th>Effet</th>
+            <th>Probabilité</th>
           </tr>
         </thead>
         <tbody>${rows}</tbody>
