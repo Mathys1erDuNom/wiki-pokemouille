@@ -1,625 +1,578 @@
+/* ══════════════════════════════════════════════════════
+   PokéCroco Wiki — direction "Pokédex"
+   Rouge Pokéball, panneau bleu nuit, cartes au contour noir
+   ══════════════════════════════════════════════════════ */
+
 :root {
-    --bg: #f8f5ef;
-    --surface: #ffffff;
-    --sidebar-bg: #f4f0e8;
-    --border: #c8b99a;
-    --border-light: #e0d8c8;
-    --text: #1a1208;
-    --muted: #5a4e3a;
-    --accent: #8b0000;
-    --accent2: #c8860a;
-    --accent3: #1a5c1a;
-    --accent-light: #fdf0f0;
-    --link: #2a5ba8;
-    --link-hover: #8b0000;
-    --header-bg: #1a0a0a;
-    --header-text: #f5e6c8;
-    --tag-bg: #f0e8d8;
-    --infobox-bg: #fdf8f0;
-    --infobox-border: #c8a050;
-    --infobox-head: #4a2800;
-    --infobox-head-bg: #e8c880;
-    --note-bg: #f0f4ff;
-    --note-border: #2a5ba8;
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  html { scroll-behavior: smooth; scroll-padding-top: 70px; }
-
-  body {
-    font-family: 'Source Sans 3', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.65;
-    font-size: 15px;
-  }
-
-  /* ── HEADER ─────────────────────────────────────── */
-  .site-header {
-    background: var(--header-bg);
-    border-bottom: 3px solid var(--accent2);
-    padding: 0 24px;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    height: 56px;
-    position: sticky;
-    top: 0;
-    z-index: 200;
-  }
-
-  .site-logo {
-    font-family: 'Lora', serif;
-    font-size: 1.4rem;
-    font-weight: 600;
-    color: var(--header-text);
-    letter-spacing: 0.5px;
-    white-space: nowrap;
-    text-decoration: none;
-  }
-
-  .site-logo span { color: var(--accent2); }
-
-  .header-sep {
-    width: 1px;
-    height: 24px;
-    background: rgba(255,255,255,0.15);
-    flex-shrink: 0;
-  }
-
-  .header-nav {
-    display: flex;
-    gap: 4px;
-    flex-wrap: wrap;
-  }
-
-  .header-nav a {
-    color: rgba(245,230,200,0.75);
-    text-decoration: none;
-    font-size: 0.85rem;
-    padding: 4px 10px;
-    border-radius: 4px;
-    transition: 0.15s;
-  }
-
-  .header-nav a:hover {
-    color: var(--header-text);
-    background: rgba(255,255,255,0.1);
-  }
-
-  .header-version {
-    margin-left: auto;
-    background: var(--accent2);
-    color: #1a0a00;
-    font-size: 0.72rem;
-    font-weight: 700;
-    padding: 3px 9px;
-    border-radius: 20px;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-
-  /* ── LAYOUT ─────────────────────────────────────── */
-  .page-wrap {
-    display: grid;
-    grid-template-columns: 230px 1fr 200px;
-    gap: 0;
-    max-width: 1300px;
-    margin: 0 auto;
-    min-height: calc(100vh - 56px);
-  }
-
-  /* ── LEFT SIDEBAR ─────────────────────────────────── */
-  .sidebar-left {
-    background: var(--sidebar-bg);
-    border-right: 1px solid var(--border-light);
-    padding: 20px 0;
-    position: sticky;
-    top: 56px;
-    height: calc(100vh - 56px);
-    overflow-y: auto;
-  }
-
-  .sidebar-left::-webkit-scrollbar { width: 4px; }
-  .sidebar-left::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
-
-  .nav-section {
-    margin-bottom: 6px;
-  }
-
-  .nav-section-title {
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 1.2px;
-    text-transform: uppercase;
-    color: var(--muted);
-    padding: 10px 18px 4px;
-  }
-
-  .nav-section a {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 18px;
-    color: var(--text);
-    text-decoration: none;
-    font-size: 0.88rem;
-    transition: 0.15s;
-    border-left: 2px solid transparent;
-  }
-
-  .nav-section a:hover {
-    color: var(--link-hover);
-    background: rgba(139,0,0,0.05);
-    border-left-color: var(--accent);
-  }
-
-  .nav-section a .nav-icon {
-    font-size: 1rem;
-    width: 20px;
-    text-align: center;
-    flex-shrink: 0;
-  }
-
-  .nav-divider {
-    height: 1px;
-    background: var(--border-light);
-    margin: 8px 12px;
-  }
-
-  /* ── MAIN CONTENT ─────────────────────────────────── */
-  .main-content {
-    padding: 28px 36px;
-    min-width: 0;
-  }
-
-  .page-title-bar {
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 10px;
-    margin-bottom: 20px;
-  }
-
-  .page-title-bar h1 {
-    font-family: 'Lora', serif;
-    font-size: 2rem;
-    font-weight: 600;
-    color: var(--text);
-    line-height: 1.2;
-  }
-
-  .page-title-bar .page-subtitle {
-    color: var(--muted);
-    font-size: 0.9rem;
-    margin-top: 4px;
-  }
-
-  .breadcrumb {
-    font-size: 0.8rem;
-    color: var(--muted);
-    margin-bottom: 8px;
-  }
-
-  .breadcrumb a { color: var(--link); text-decoration: none; }
-  .breadcrumb a:hover { text-decoration: underline; }
-  .breadcrumb span { margin: 0 5px; }
-
-  /* ── SECTIONS ─────────────────────────────────────── */
-  .wiki-section {
-    margin-bottom: 32px;
-    scroll-margin-top: 70px;
-  }
-
-  .wiki-section h2 {
-    font-family: 'Lora', serif;
-    font-size: 1.35rem;
-    font-weight: 600;
-    color: var(--text);
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 6px;
-    margin-bottom: 14px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .wiki-section h2 .section-num {
-    color: var(--muted);
-    font-weight: 400;
-    font-size: 1rem;
-  }
-
-  .wiki-section h3 {
-    font-family: 'Source Sans 3', sans-serif;
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--text);
-    margin: 18px 0 8px;
-    padding-left: 10px;
-    border-left: 3px solid var(--accent2);
-  }
-
-  .wiki-section p {
-    color: var(--text);
-    margin-bottom: 10px;
-  }
-
-  /* ── INFOBOX ─────────────────────────────────────── */
-  .infobox {
-    float: right;
-    width: 240px;
-    margin: 0 0 16px 20px;
-    background: var(--infobox-bg);
-    border: 1px solid var(--infobox-border);
-    border-radius: 6px;
-    overflow: hidden;
-    font-size: 0.82rem;
-  }
-
-  .infobox-title {
-    background: var(--infobox-head-bg);
-    color: var(--infobox-head);
-    font-weight: 700;
-    font-size: 0.85rem;
-    padding: 7px 12px;
-    text-align: center;
-    letter-spacing: 0.3px;
-  }
-
-  .infobox table {
-    width: 100%;
-    border-collapse: collapse;
-  }
-
-  .infobox tr + tr { border-top: 1px solid #e8d8b0; }
-
-  .infobox td {
-    padding: 5px 10px;
-    vertical-align: top;
-  }
-
-  .infobox td:first-child {
-    color: var(--muted);
-    font-weight: 600;
-    white-space: nowrap;
-    width: 90px;
-  }
-
-  .infobox td:last-child { color: var(--text); }
-
-  /* ── EVENT CARDS ─────────────────────────────────── */
-  .event-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 12px;
-    margin: 14px 0;
-  }
-
-  .event-card {
-    background: var(--surface);
-    border: 1px solid var(--border-light);
-    border-radius: 6px;
-    overflow: hidden;
-    font-size: 0.85rem;
-  }
-
-  .event-card-head {
-    padding: 7px 12px;
-    font-weight: 700;
-    font-size: 0.83rem;
-    display: flex;
-    align-items: center;
-    gap: 7px;
-  }
-
-  .event-card-head.yellow { background: #fef9e7; color: #7a5900; border-bottom: 1px solid #f5e070; }
-  .event-card-head.red    { background: #fdf0f0; color: #7a0000; border-bottom: 1px solid #e8b0b0; }
-  .event-card-head.blue   { background: #f0f4ff; color: #003080; border-bottom: 1px solid #b0c0e8; }
-  .event-card-head.green  { background: #f0faf0; color: #005000; border-bottom: 1px solid #a0d8a0; }
-
-  .event-card-body { padding: 10px 12px; color: var(--muted); line-height: 1.55; }
-
-  /* ── TABLES ──────────────────────────────────────── */
-  .wiki-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 12px 0;
-    font-size: 0.88rem;
-  }
-
-  .wiki-table th {
-    background: #e8deca;
-    color: #2a1a00;
-    font-weight: 700;
-    padding: 8px 12px;
-    text-align: left;
-    border: 1px solid var(--border);
-  }
-
-  .wiki-table td {
-    padding: 7px 12px;
-    border: 1px solid var(--border-light);
-    vertical-align: top;
-  }
-
-  .wiki-table tr:nth-child(even) td { background: #fdf8f0; }
-
-  /* ── COMMAND BADGES ──────────────────────────────── */
-  .cmd {
-    display: inline-block;
-    font-family: 'Source Code Pro', monospace;
-    font-size: 0.82rem;
-    font-weight: 600;
-    background: #1a0a0a;
-    color: #f0e0b0;
-    padding: 1px 7px;
-    border-radius: 4px;
-    letter-spacing: 0.3px;
-  }
-
-  /* ── NOTES ───────────────────────────────────────── */
-  .wiki-note {
-    background: var(--note-bg);
-    border-left: 4px solid var(--note-border);
-    border-radius: 0 6px 6px 0;
-    padding: 10px 14px;
-    margin: 12px 0;
-    font-size: 0.88rem;
-    color: #1a2a50;
-  }
-
-  .wiki-note strong { color: var(--note-border); }
-
-  .wiki-warning {
-    background: #fff8e8;
-    border-left: 4px solid var(--accent2);
-    border-radius: 0 6px 6px 0;
-    padding: 10px 14px;
-    margin: 12px 0;
-    font-size: 0.88rem;
-    color: #3a2800;
-  }
-
-  /* ── EVOLUTION CHAIN ─────────────────────────────── */
-  .evo-chain {
-    display: flex;
-    align-items: center;
-    gap: 0;
-    margin: 14px 0;
-    flex-wrap: wrap;
-  }
-
-  .evo-mon {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 8px 14px;
-    text-align: center;
-    font-size: 0.83rem;
-  }
-
-  .evo-mon .mon-name {
-    font-weight: 700;
-    color: var(--text);
-    display: block;
-  }
-
-  .evo-mon .mon-gain {
-    color: var(--accent3);
-    font-weight: 600;
-    font-size: 0.78rem;
-  }
-
-  .evo-arrow {
-    padding: 0 10px;
-    color: var(--muted);
-    font-size: 1.2rem;
-  }
-
-  /* ── PROB BADGE ──────────────────────────────────── */
-  .prob {
-    display: inline-block;
-    font-size: 0.78rem;
-    font-weight: 700;
-    padding: 1px 7px;
-    border-radius: 20px;
-    margin-left: 4px;
-    vertical-align: middle;
-  }
-
-  .prob-red    { background: #fde8e8; color: #7a0000; border: 1px solid #e8b0b0; }
-  .prob-green  { background: #e8f8e8; color: #005000; border: 1px solid #a0d8a0; }
-  .prob-blue   { background: #e8efff; color: #003080; border: 1px solid #b0c0e8; }
-
-  /* ── RIGHT SIDEBAR (TOC) ──────────────────────────── */
-  .sidebar-right {
-    padding: 20px 16px;
-    position: sticky;
-    top: 56px;
-    height: calc(100vh - 56px);
-    overflow-y: auto;
-    border-left: 1px solid var(--border-light);
-  }
-
-  .toc-title {
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 1.2px;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 10px;
-  }
-
-  .toc-list {
-    list-style: none;
-    font-size: 0.8rem;
-  }
-
-  .toc-list li { margin-bottom: 3px; }
-
-  .toc-list a {
-    color: var(--link);
-    text-decoration: none;
-    display: block;
-    padding: 2px 0;
-    border-left: 2px solid transparent;
-    padding-left: 6px;
-    transition: 0.15s;
-    line-height: 1.4;
-  }
-
-  .toc-list a:hover {
-    color: var(--link-hover);
-    border-left-color: var(--accent);
-  }
-
-  .toc-list li.sub a {
-    padding-left: 16px;
-    color: var(--muted);
-    font-size: 0.76rem;
-  }
-
-  /* ── FOOTER ──────────────────────────────────────── */
-  footer {
-    background: #120808;
-    border-top: 2px solid var(--accent2);
-    color: #a09080;
-    text-align: center;
-    padding: 18px;
-    font-size: 0.8rem;
-  }
-
-  footer .footer-inner { max-width: 1300px; margin: 0 auto; }
-  footer strong { color: var(--accent2); }
-
-  /* ── NOUVEAUTES TAG ──────────────────────────────── */
-  .new-badge {
-    display: inline-block;
-    background: var(--accent);
-    color: white;
-    font-size: 0.68rem;
-    font-weight: 700;
-    padding: 1px 6px;
-    border-radius: 3px;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-    vertical-align: middle;
-    margin-left: 6px;
-  }
-
-  .update-list { list-style: none; }
-
-  .update-list li {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 7px 0;
-    border-bottom: 1px solid var(--border-light);
-    font-size: 0.9rem;
-  }
-
-  .update-list li:last-child { border-bottom: none; }
-
-  .update-icon {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.95rem;
-    flex-shrink: 0;
-  }
-
-  .update-icon.blue  { background: #e8efff; }
-  .update-icon.gold  { background: #fff0d0; }
-  .update-icon.green { background: #e8f8e8; }
-
-  /* ── RESPONSIVE ──────────────────────────────────── */
-  @media (max-width: 1000px) {
-    .page-wrap { grid-template-columns: 200px 1fr; }
-    .sidebar-right { display: none; }
-  }
-
-  @media (max-width: 700px) {
-    .page-wrap { grid-template-columns: 1fr; }
-    .sidebar-left { display: none; }
-    .main-content { padding: 20px 16px; }
-    .infobox { float: none; width: 100%; margin: 0 0 16px 0; }
-  }
-
-  /* ── BOUTONS GEN ─────────────────────────────────── */
-  .gen-grid {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin: 14px 0;
-  }
-  
-  .gen-card {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    width: 130px;
-    padding: 14px 12px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-top: 3px solid var(--accent2);
-    border-radius: 6px;
-    cursor: pointer;
-    font-family: inherit;
-    transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
-    text-align: center;
-  }
-  
-  .gen-card:hover {
-    background: var(--infobox-bg);
-    border-top-color: var(--accent2);
-    border-color: var(--accent2);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(200,134,10,0.15);
-  }
-  
-  .gen-card.active {
-    background: var(--accent-light);
-    border-color: var(--accent);
-    border-top-color: var(--accent);
-  }
-  
-  .gen-card-num {
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: var(--accent2);
-    margin-bottom: 4px;
-  }
-  
-  .gen-card.active .gen-card-num {
-    color: var(--accent);
-  }
-  
-  .gen-card-name {
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: var(--text);
-    font-family: 'Lora', serif;
-  }
-  
-  .gen-card-range {
-    font-size: 0.72rem;
-    color: var(--muted);
-    margin-top: 4px;
-    font-family: 'Source Code Pro', monospace;
-  }
-
-/* ── PANNEAU ─────────────────────────────────────── */
-.gen-panel {
-  margin-top: 16px;
-  border: 1px solid var(--border);
+  --red: #e3350d;
+  --red-dark: #a8230a;
+  --yellow: #ffcb05;
+  --yellow-dark: #b38600;
+  --blue: #3b5ba9;
+  --navy: #1d2a4d;
+  --navy-2: #26396b;
+  --ink: #1b1b1f;
+  --paper: #fff8e7;
+  --paper-2: #f3ead2;
+  --surface: #ffffff;
+  --border: #1b1b1f;
+  --muted: #55506a;
+  --text: #1b1b1f;
+  --link: #3b5ba9;
+  --shadow: 4px 4px 0 var(--ink);
+  --radius: 14px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+
+body {
+  font-family: 'Source Sans 3', sans-serif;
+  color: var(--text);
+  background-color: var(--paper);
+  background-image: radial-gradient(rgba(27, 27, 31, 0.09) 1.2px, transparent 1.2px);
+  background-size: 18px 18px;
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+/* ── HEADER : barre rouge façon Pokédex ──────────────── */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 64px;
+  padding: 0 24px;
+  background: linear-gradient(var(--red), var(--red-dark));
+  border-bottom: 4px solid var(--ink);
+  box-shadow: 0 4px 0 var(--yellow);
+}
+
+.site-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+  white-space: nowrap;
+  text-shadow: 2px 2px 0 var(--ink);
+}
+
+/* Pokéball en guise de logo */
+.site-logo::before {
+  content: "";
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 3px solid var(--ink);
+  background:
+    radial-gradient(circle, #fff 0 4px, var(--ink) 4px 6px, transparent 6px),
+    linear-gradient(#fff 0 47%, var(--ink) 47% 53%, #fff 53%);
+  background-color: #fff;
+  flex-shrink: 0;
+}
+
+.site-logo span { color: var(--yellow); }
+
+.header-sep { display: none; }
+
+.header-nav { display: flex; gap: 6px; flex-wrap: wrap; }
+
+.header-nav a {
+  color: #fff;
+  text-decoration: none;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  transition: 0.15s;
+}
+
+.header-nav a:hover {
+  background: var(--yellow);
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.header-version {
+  margin-left: auto;
+  background: var(--yellow);
+  color: var(--ink);
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 2px 2px 0 var(--ink);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ── LAYOUT : panneau bleu à gauche, contenu centré ──── */
+.page-wrap {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  max-width: 1320px;
+  margin: 0 auto;
+  min-height: calc(100vh - 68px);
+}
+
+/* ── SIDEBAR : menu bleu nuit ─────────────────────────── */
+.sidebar-left {
+  position: sticky;
+  top: 68px;
+  height: calc(100vh - 68px);
+  overflow-y: auto;
+  padding: 18px 14px;
+  background: var(--navy);
+  border-right: 4px solid var(--ink);
+  color: #fff;
+}
+
+.sidebar-left::-webkit-scrollbar { width: 6px; }
+.sidebar-left::-webkit-scrollbar-thumb { background: var(--blue); border-radius: 6px; }
+
+.nav-section { margin-bottom: 8px; }
+
+.nav-section-title {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--yellow);
+  padding: 10px 8px 6px;
+}
+
+.nav-section a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.92rem;
+  font-weight: 600;
+  background: var(--navy-2);
+  border: 2px solid transparent;
+  transition: 0.15s;
+}
+
+.nav-section a:hover {
+  background: var(--yellow);
+  color: var(--ink);
+  border-color: var(--ink);
+  transform: translateX(3px);
+}
+
+.nav-section a .nav-icon {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--red);
+  border: 2px solid #fff;
+  flex-shrink: 0;
+}
+
+.nav-divider { height: 2px; background: var(--blue); margin: 10px 8px; border-radius: 2px; }
+
+/* ── CONTENU ──────────────────────────────────────────── */
+.main-content {
+  min-width: 0;
+  padding: 32px 40px 48px;
+}
+
+.page-title-bar {
+  position: relative;
+  margin-bottom: 26px;
+  padding: 22px 26px;
+  background: var(--surface);
+  border: 3px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: 6px 6px 0 var(--red);
+}
+
+.page-title-bar h1 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.page-title-bar .page-subtitle {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+.breadcrumb {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.breadcrumb a { color: var(--red); text-decoration: none; }
+.breadcrumb a:hover { text-decoration: underline; }
+.breadcrumb span { margin: 0 6px; }
+
+/* ── SECTIONS : bandeau bleu + numéro façon Pokédex ───── */
+.wiki-section {
+  margin-bottom: 36px;
+  padding: 22px 24px 24px;
+  background: var(--surface);
+  border: 3px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  scroll-margin-top: 90px;
+}
+
+.wiki-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: -22px -24px 18px;
+  padding: 12px 24px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--blue);
+  border-bottom: 3px solid var(--ink);
+  border-radius: calc(var(--radius) - 3px) calc(var(--radius) - 3px) 0 0;
+}
+
+.wiki-section h2 .section-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--yellow);
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+}
+
+.wiki-section h3 {
+  display: inline-block;
+  margin: 20px 0 10px;
+  padding: 4px 14px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--yellow);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.wiki-section h4 {
+  margin: 18px 0 8px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--red-dark);
+}
+
+.wiki-section p { margin-bottom: 10px; }
+
+.wiki-section ul { margin: 6px 0 12px 22px; }
+.wiki-section li { margin-bottom: 4px; }
+
+/* ── INFOBOX : carte "fiche Pokédex" ─────────────────── */
+.infobox {
+  float: right;
+  width: 250px;
+  margin: 0 0 16px 22px;
+  background: var(--surface);
+  border: 3px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  font-size: 0.88rem;
+}
+
+.infobox-title {
+  padding: 9px 12px;
+  text-align: center;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #fff;
+  background: var(--red);
+  border-bottom: 3px solid var(--ink);
+}
+
+.infobox table { width: 100%; border-collapse: collapse; }
+.infobox tr + tr { border-top: 2px dashed var(--paper-2); }
+.infobox td { padding: 6px 10px; vertical-align: top; }
+.infobox td:first-child {
+  color: var(--muted);
+  font-weight: 700;
+  white-space: nowrap;
+  width: 100px;
+}
+.infobox td:last-child { color: var(--text); font-weight: 600; }
+
+/* ── CARTES D'ÉVÉNEMENT ──────────────────────────────── */
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+  margin: 16px 0;
+}
+
+.event-card {
+  background: var(--surface);
+  border: 3px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  font-size: 0.87rem;
+}
+
+.event-card-head {
+  padding: 9px 14px;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 700;
+  font-size: 0.98rem;
+  border-bottom: 3px solid var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+}
+
+.event-card-head.yellow { background: var(--yellow); }
+.event-card-head.red    { background: #ff8a7a; }
+.event-card-head.blue   { background: #9cc3ff; }
+.event-card-head.green  { background: #9be3b0; }
+
+.event-card-body { padding: 12px 14px; color: var(--text); line-height: 1.55; }
+
+/* ── TABLEAUX : en-tête bleu, lignes rayées ──────────── */
+.wiki-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 14px 0;
+  font-size: 0.9rem;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.wiki-table th {
+  padding: 9px 12px;
+  text-align: left;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 600;
+  color: #fff;
+  background: var(--navy);
+  border-bottom: 3px solid var(--ink);
+}
+
+.wiki-table td {
+  padding: 8px 12px;
+  vertical-align: top;
+  border-top: 1px solid #e4dcc6;
+  background: var(--surface);
+}
+
+.wiki-table tbody tr:nth-child(even) td { background: #eef3ff; }
+
+/* ── COMMANDES : petite pastille noire ───────────────── */
+.cmd {
+  display: inline-block;
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: var(--ink);
+  color: var(--yellow);
+  padding: 1px 8px;
   border-radius: 6px;
+  letter-spacing: 0.3px;
+}
+
+/* ── NOTES ───────────────────────────────────────────── */
+.wiki-note {
+  margin: 14px 0;
+  padding: 12px 16px;
+  font-size: 0.9rem;
+  color: var(--ink);
+  background: #e6efff;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 3px 3px 0 var(--blue);
+}
+
+.wiki-note strong { color: var(--blue); }
+
+.wiki-warning {
+  margin: 14px 0;
+  padding: 12px 16px;
+  font-size: 0.9rem;
+  color: var(--ink);
+  background: #fff1c2;
+  border: 3px solid var(--ink);
+  border-radius: 12px;
+  box-shadow: 3px 3px 0 var(--red);
+}
+
+/* ── CHAÎNE D'ÉVOLUTION ──────────────────────────────── */
+.evo-chain {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 16px 0;
+}
+
+.evo-mon {
+  padding: 10px 16px;
+  text-align: center;
+  font-size: 0.85rem;
+  background: var(--surface);
+  border: 3px solid var(--ink);
+  border-radius: 999px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.evo-mon .mon-name { display: block; font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 1rem; }
+.evo-mon .mon-gain { color: var(--red-dark); font-weight: 700; font-size: 0.78rem; }
+
+.evo-arrow { padding: 0 6px; color: var(--red); font-size: 1.5rem; font-weight: 700; }
+
+/* ── PASTILLES DE TAUX ───────────────────────────────── */
+.prob {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 1px 9px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  vertical-align: middle;
+}
+
+.prob-red   { background: #ffd0c6; color: var(--red-dark); }
+.prob-green { background: #c9f5d4; color: #1d6b34; }
+.prob-blue  { background: #cfe0ff; color: var(--blue); }
+
+/* ── FOOTER ──────────────────────────────────────────── */
+footer {
+  background: var(--navy);
+  border-top: 4px solid var(--ink);
+  color: #c9cde6;
+  text-align: center;
+  padding: 20px;
+  font-size: 0.85rem;
+}
+
+footer .footer-inner { max-width: 1320px; margin: 0 auto; }
+footer strong { color: var(--yellow); font-family: 'Fredoka', sans-serif; }
+
+/* ── BOUTONS GÉNÉRATIONS : cartes "Pokédex" ──────────── */
+.gen-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 16px 0;
+}
+
+.gen-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 150px;
+  padding: 0 0 12px;
+  background: var(--surface);
+  border: 3px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  font-family: inherit;
+  text-align: center;
+  overflow: hidden;
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+
+.gen-card::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 28px;
+  margin-bottom: 8px;
+  background: var(--red);
+  border-bottom: 3px solid var(--ink);
+}
+
+.gen-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.gen-card:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+
+.gen-card.active {
+  background: var(--yellow);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.gen-card.active::before { background: var(--ink); }
+
+.gen-card-num {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--red-dark);
+}
+
+.gen-card-name {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+  padding: 0 8px;
+}
+
+.gen-card-range {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* ── PANNEAU : écran de Pokédex ──────────────────────── */
+.gen-panel {
+  margin-top: 18px;
+  background: var(--surface);
+  border: 3px solid var(--ink);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
   overflow: hidden;
 }
 
@@ -627,220 +580,129 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 9px 14px;
-  background: var(--infobox-head-bg);
-  border-bottom: 1px solid var(--infobox-border);
+  padding: 10px 16px;
+  font-family: 'Fredoka', sans-serif;
   font-weight: 700;
-  font-size: 0.88rem;
-  color: var(--infobox-head);
-  font-family: 'Lora', serif;
+  font-size: 1rem;
+  color: #fff;
+  background: var(--navy);
+  border-bottom: 3px solid var(--ink);
 }
 
 .gen-panel-close {
-  background: none;
-  border: none;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--red);
+  color: #fff;
+  font-weight: 700;
   cursor: pointer;
-  font-size: 0.9rem;
-  color: var(--infobox-head);
-  opacity: 0.6;
-  padding: 0 4px;
   font-family: inherit;
   transition: 0.15s;
 }
 
-.gen-panel-close:hover {
-  opacity: 1;
-  color: var(--accent);
-}
+.gen-panel-close:hover { background: var(--yellow); color: var(--ink); }
 
 .gen-panel-content {
-  max-height: 460px;
+  max-height: 480px;
   overflow-y: auto;
-  padding: 0;
   background: var(--surface);
 }
 
-.gen-panel-content::-webkit-scrollbar { width: 4px; }
-.gen-panel-content::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+.gen-panel-content::-webkit-scrollbar { width: 6px; }
+.gen-panel-content::-webkit-scrollbar-thumb { background: var(--blue); border-radius: 6px; }
 
 .gen-loading, .gen-error {
-  text-align: center;
   padding: 28px;
+  text-align: center;
   color: var(--muted);
-  font-size: 0.88rem;
+  font-weight: 600;
 }
 
-/* ── TABLE POKEMON ───────────────────────────────── */
-.pokemon-table {
-  margin: 0;
-}
+.gen-error { color: var(--red-dark); }
 
-.pokemon-table thead th {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  background: #e8deca;
-}
+/* ── TABLE POKÉMON ───────────────────────────────────── */
+.pokemon-table { margin: 0; border: none; border-radius: 0; }
 
+.pokemon-table thead th { position: sticky; top: 0; z-index: 1; }
 
+.pokemon-table td { padding: 10px 14px; vertical-align: middle; }
 
 .poke-sprite {
-  width: 100px;
-  height: 100px;
-  image-rendering: pixelated;
   display: block;
+  width: 96px;
+  height: 96px;
+  image-rendering: pixelated;
+  background: radial-gradient(circle, #fff 55%, transparent 56%);
 }
 
 .poke-stats {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  height: 100%;
-  gap: 3px;
-  font-size: 0.95rem;
+  gap: 2px;
+  font-size: 0.88rem;
   color: var(--muted);
-}
-
-.pokemon-table td {
-  padding: 12px 16px;
-  vertical-align: top; /* ou middle selon ton design */
-
-}
-
-
-.poke-stats {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  font-size: 0.95rem;
-  color: var(--muted);
-  border: none;
-
 }
 
 .poke-stats span { white-space: nowrap; }
 
-/* ── BADGES TYPES ────────────────────────────────── */
+/* ── TYPES : pastilles colorées ──────────────────────── */
 .type-badge {
   display: inline-block;
-  padding: 2px 8px;
-  border-radius: 20px;
-  font-size: 0.7rem;
+  padding: 2px 10px;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  font-size: 0.72rem;
   font-weight: 700;
   color: #fff;
   letter-spacing: 0.3px;
+  text-shadow: 1px 1px 0 var(--ink);
 }
 
-.type-feu       { background: #c0392b; }
-.type-eau       { background: #2980b9; }
-.type-plante    { background: #27ae60; }
-.type-poison    { background: #8e44ad; }
-.type-normal    { background: #7f8c8d; }
-.type-vol       { background: #5c6bc0; }
-.type-insecte   { background: #689f38; }
-.type-roche     { background: #6d4c41; }
-.type-sol       { background: #e65100; }
-.type-combat    { background: #a93226; }
-.type-psy       { background: #c02b62; }
-.type-glace     { background: #00acc1; }
-.type-dragon    { background: #283593; }
-.type-tenebres  { background: #263238; }
-.type-acier     { background: #546e7a; }
-.type-spectre   { background: #4527a0; }
-.type-electrique  { background: #c79100; }
-.type-fee       { background: #ad1457; }
+.type-feu       { background: #f08030; }
+.type-eau       { background: #6890f0; }
+.type-plante    { background: #78c850; }
+.type-poison    { background: #a040a0; }
+.type-normal    { background: #a8a878; }
+.type-vol       { background: #a890f0; }
+.type-insecte   { background: #a8b820; }
+.type-roche     { background: #b8a038; }
+.type-sol       { background: #e0c068; }
+.type-combat    { background: #c03028; }
+.type-psy       { background: #f85888; }
+.type-glace     { background: #98d8d8; }
+.type-dragon    { background: #7038f8; }
+.type-tenebres  { background: #705848; }
+.type-acier     { background: #b8b8d0; }
+.type-spectre   { background: #705898; }
+.type-electrique { background: #f8d030; color: var(--ink); text-shadow: none; }
+.type-fee       { background: #ee99ac; }
 
-
-/* ── RESPONSIVE ──────────────────────────────────── */
-
-/* Tablette */
+/* ── RESPONSIVE ──────────────────────────────────────── */
 @media (max-width: 1000px) {
-  .page-wrap { grid-template-columns: 200px 1fr; }
-  .sidebar-right { display: none; }
-
+  .page-wrap { grid-template-columns: 210px minmax(0, 1fr); }
   .header-nav { display: none; }
 }
 
-/* Mobile */
 @media (max-width: 700px) {
-  .site-header {
-    padding: 0 14px;
-    gap: 10px;
-    flex-wrap: wrap;
-    height: auto;
-    min-height: 56px;
-    padding-top: 8px;
-    padding-bottom: 8px;
-  }
-
-  .header-nav { display: none; }
-
-  .site-logo { font-size: 1.1rem; }
-
-  .header-sep { display: none; }
-
+  .site-header { height: auto; min-height: 60px; padding: 8px 14px; flex-wrap: wrap; gap: 10px; }
+  .site-logo { font-size: 1.2rem; }
   .header-version { margin-left: auto; }
-
-  .page-wrap {
-    grid-template-columns: 1fr;
-    display: block;
-  }
-
+  .page-wrap { display: block; }
   .sidebar-left { display: none; }
-
-  .main-content { padding: 16px 14px; }
-
-  /* Infobox : plus de float, pleine largeur */
-  .infobox {
-    float: none;
-    width: 100%;
-    margin: 0 0 16px 0;
-  }
-
-  /* Titres */
-  .page-title-bar h1 { font-size: 1.45rem; }
-
-  /* Event cards : 1 colonne */
+  .main-content { padding: 18px 12px 32px; }
+  .page-title-bar h1 { font-size: 1.6rem; }
+  .wiki-section { padding: 18px 14px 18px; }
+  .wiki-section h2 { margin: -18px -14px 14px; padding: 10px 14px; font-size: 1.2rem; }
+  .infobox { float: none; width: 100%; margin: 0 0 16px; }
   .event-grid { grid-template-columns: 1fr; }
-
-  /* Tableaux : scroll horizontal */
-  .wiki-table {
-    display: block;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    white-space: nowrap;
-  }
-
-  .wiki-table td,
-  .wiki-table th {
-    white-space: normal;
-    min-width: 100px;
-  }
-
-  /* Gen cards : 2 par ligne */
-  .gen-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-  }
-
+  .wiki-table { display: block; overflow-x: auto; white-space: nowrap; }
+  .wiki-table td, .wiki-table th { white-space: normal; min-width: 110px; }
+  .gen-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .gen-card { width: auto; }
-
-  /* Chaîne d'évolution */
-  .evo-chain {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
-  }
-
-  .evo-arrow {
-    transform: rotate(90deg);
-    padding: 0 0 0 14px;
-  }
-
-  /* Commandes : cmd badge peut wrapper */
+  .evo-chain { flex-direction: column; align-items: flex-start; }
+  .evo-arrow { transform: rotate(90deg); padding: 0 0 0 12px; }
   .cmd { white-space: normal; word-break: break-all; }
-
-  /* Panneau pokémon */
   .gen-panel-content { max-height: 360px; }
 }
