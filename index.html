@@ -710,6 +710,47 @@
       <h2><span class="section-num">9</span> Attaques</h2>
       <p>Consultez la liste complète des attaques disponibles.</p>
 
+      <h3 id="status">Status</h3>
+
+      <p>Les attaques peuvent appliquer un effet de statut à la cible, avec une certaine probabilité.</p>
+
+      <table class="wiki-table">
+        <thead>
+          <tr><th>Effet (nom dans le JSON)</th><th>Ce que ça fait</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>brule</td><td>Brûle la cible : dégâts à chaque tour</td></tr>
+          <tr><td>poison</td><td>Empoisonne : dégâts à chaque tour</td></tr>
+          <tr><td>empoisonnement grave</td><td>Poison aggravé, dégâts qui augmentent à chaque tour</td></tr>
+          <tr><td>paralysis</td><td>Paralyse : vitesse réduite, risque de ne pas agir</td></tr>
+          <tr><td>sommeil</td><td>Endort la cible pendant plusieurs tours</td></tr>
+          <tr><td>endormissement</td><td>Endort la cible (même famille que sommeil)</td></tr>
+          <tr><td>freeze</td><td>Gèle la cible : elle ne peut plus agir jusqu'à dégel</td></tr>
+        </tbody>
+      </table>
+
+      <h3 id="modifications-stats">Modifications de stats (buffs et debuffs)</h3>
+
+      <table class="wiki-table">
+        <thead>
+          <tr><th>Effet</th><th>Ce que ça fait</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>baisse attaque</td><td>−1 Attaque de la cible</td></tr>
+          <tr><td>baisse defense</td><td>−1 Défense de la cible</td></tr>
+          <tr><td>baisse esquive</td><td>−1 Esquive de la cible</td></tr>
+          <tr><td>baisse precision</td><td>−1 Précision de la cible</td></tr>
+          <tr><td>augmente defense</td><td>+1 Défense du lanceur</td></tr>
+          <tr><td>buff_attaque</td><td>+1 Attaque du lanceur</td></tr>
+          <tr><td>buff_vitesse</td><td>+1 Vitesse du lanceur</td></tr>
+          <tr><td>debuff_vitesse</td><td>−1 Vitesse de la cible (en plus des dégâts)</td></tr>
+          <tr><td>debuff_attaque</td><td>−1 Attaque de la cible (en plus des dégâts)</td></tr>
+          <tr><td>debuff_attaque_spe</td><td>−1 Attaque Spé de la cible (en plus des dégâts)</td></tr>
+          <tr><td>debuff_defense</td><td>−1 Défense de la cible (en plus des dégâts)</td></tr>
+          <tr><td>debuff_defense_spe</td><td>−1 Défense Spé de la cible (en plus des dégâts)</td></tr>
+        </tbody>
+      </table>
+
       <button class="gen-card" onclick="toggleAttaque()" id="atk-btn">
         <div class="gen-card-num">ATTAQUES</div>
         <div class="gen-card-name">Voir la liste</div>
